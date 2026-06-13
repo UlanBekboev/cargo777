@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Shimmer animation ─── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ─── Dark (default) ─── */
+:root, [data-theme="dark"] {
+  --bg:        #060614;
+  --bg-2:      #0A0A1E;
+  --bg-card:   rgba(255,255,255,0.03);
+  --fg:        #ffffff;
+  --fg-2:      #9CA3AF;
+  --fg-3:      #6B7280;
+  --border:    rgba(255,255,255,0.10);
+  --input-bg:  rgba(255,255,255,0.05);
+  --header-bg: rgba(6,6,20,0.96);
+  --particle:  rgba(245,158,11,0.55);
+  --select-bg: #0A0A1E;
+}
+
+/* ─── Light ─── */
+[data-theme="light"] {
+  --bg:        #EFF3FF;
+  --bg-2:      #FFFFFF;
+  --bg-card:   #FFFFFF;
+  --fg:        #0F172A;
+  --fg-2:      #475569;
+  --fg-3:      #94A3B8;
+  --border:    rgba(0,0,0,0.08);
+  --input-bg:  rgba(0,0,0,0.04);
+  --header-bg: rgba(255,255,255,0.97);
+  --particle:  rgba(245,158,11,0.35);
+  --select-bg: #F8FAFC;
+}
+
+/* ─── Base ─── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar              { width: 6px; }
+::-webkit-scrollbar-track        { background: var(--bg); }
+::-webkit-scrollbar-thumb        { background: rgba(245,158,11,0.35); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover  { background: rgba(245,158,11,0.6); }
+
+/* ─── Selection ─── */
+::selection { background: rgba(245,158,11,0.2); color: #F59E0B; }
+
+/* ─── Transition all theme-sensitive elements ─── */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+/* Don't animate transforms/opacity via the wildcard (would break Framer Motion) */
+[style*="transform"], [style*="opacity"] {
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+/* ─── Input focus ─── */
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 2px rgba(245,158,11,0.22);
+}
+
+/* ─── Glass utility ─── */
+@layer utilities {
+  .glass {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+  }
+  .gold-text {
+    background: linear-gradient(135deg, #F59E0B, #FCD34D, #D97706);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ─── Light theme: glow dividers ─── */
+[data-theme="light"] .via-gold-500\/40 {
+  --tw-gradient-via: rgba(245,158,11,0.2);
+}

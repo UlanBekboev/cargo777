@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int       @id @default(autoincrement())
+  phone      String    @unique
+  fullName   String
+  password   String
+  uniqueCode String    @unique
+  role       String    @default("USER")
+  createdAt  DateTime  @default(now())
+  packages   Package[]
+}
+
+model OtpCode {
+  id        Int      @id @default(autoincrement())
+  phone     String
+  code      String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Package {
+  id        Int      @id @default(autoincrement())
+  trackCode String
+  itemName  String?
+  status    String   @default("pending")
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
