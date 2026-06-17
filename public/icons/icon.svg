@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="#0f172a"/>
+  <!-- Amber gradient circle -->
+  <circle cx="256" cy="256" r="200" fill="url(#grad)"/>
+  <defs>
+    <radialGradient id="grad" cx="40%" cy="35%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+  </defs>
+  <!-- Plane icon (simplified) -->
+  <g transform="translate(256,256) scale(5.5)" fill="white">
+    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+  </g>
+  <!-- 777 text -->
+  <text x="256" y="420" text-anchor="middle" font-family="Arial Black, sans-serif"
+    font-size="72" font-weight="900" fill="white" letter-spacing="4">777</text>
+</svg>

@@ -37,6 +37,24 @@ export class SmsService {
     return { devCode: code };
   }
 
+  /** Send any notification message (not OTP) — WhatsApp only */
+  async sendNotification(phone: string, message: string): Promise<void> {
+    const greenId    = process.env.GREEN_API_ID;
+    const greenToken = process.env.GREEN_API_TOKEN;
+
+    if (!greenId || !greenToken) {
+      this.logger.warn(`[NOTIFY] Green API not configured — skipping notification to +${phone}`);
+      return;
+    }
+
+    try {
+      await this.sendGreenApi(phone, message, greenId, greenToken);
+    } catch (err) {
+      // Don't throw — notification failure must NOT break the main flow
+      this.logger.error(`[NOTIFY] Failed to send WhatsApp to +${phone}: ${err}`);
+    }
+  }
+
   // ── Green API (WhatsApp) ──────────────────────────────────────
   private async sendGreenApi(
     phone: string,

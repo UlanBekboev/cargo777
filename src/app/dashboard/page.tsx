@@ -7,7 +7,7 @@ import { useLang } from "@/lib/LangContext";
 import { api, Package } from "@/lib/api";
 import {
   Copy, Check, Plus, Trash2, LogOut, Package as PackageIcon,
-  User, Lock, QrCode, Home, Loader2,
+  User, Lock, QrCode, Home, Loader2, ExternalLink,
 } from "lucide-react";
 import { TrackingTimeline } from "@/components/TrackingTimeline";
 
@@ -178,10 +178,17 @@ function PackageList({ packages, onDelete }: { packages: Package[]; onDelete: (i
         <motion.div key={pkg.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.06 }} className="relative">
           <TrackingTimeline pkg={pkg} />
-          <button onClick={() => onDelete(pkg.id)} title={d.deleteTitle}
-            className="absolute top-4 right-4 text-gray-200 hover:text-red-400 transition-colors">
-            <Trash2 size={14} />
-          </button>
+          <div className="absolute top-4 right-4 flex items-center gap-2">
+            <a href={`/track/${pkg.trackCode}`} target="_blank" rel="noopener noreferrer"
+              title="Открыть публичную страницу трекинга"
+              className="text-gray-300 hover:text-blue-500 transition-colors">
+              <ExternalLink size={14} />
+            </a>
+            <button onClick={() => onDelete(pkg.id)} title={d.deleteTitle}
+              className="text-gray-200 hover:text-red-400 transition-colors">
+              <Trash2 size={14} />
+            </button>
+          </div>
         </motion.div>
       ))}
     </div>

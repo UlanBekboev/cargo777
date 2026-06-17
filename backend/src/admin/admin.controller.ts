@@ -1,7 +1,8 @@
 import {
-  Controller, Get, Patch, Post, Body, Param, Query,
+  Controller, Get, Patch, Post, Body, Param, Query, Res,
   UseGuards, ParseIntPipe, BadRequestException,
 } from '@nestjs/common';
+import { Response } from 'express';
 import { AdminService } from './admin.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { AdminGuard } from '../auth/admin.guard';
@@ -52,6 +53,32 @@ export class AdminController {
   findUser(@Query('q') q: string) {
     if (!q) throw new BadRequestException('q is required');
     return this.admin.findUser(q);
+  }
+
+  /** GET /api/admin/export/packages */
+  @Get('export/packages')
+  async exportPackages(@Res() res: Response) {
+    const buffer = await this.admin.exportPackages();
+    const date   = new Date().toISOString().slice(0, 10);
+    (res as any).set({
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': `attachment; filename="packages-${date}.xlsx"`,
+      'Content-Length': buffer.length,
+    });
+    (res as any).end(buffer);
+  }
+
+  /** GET /api/admin/export/users */
+  @Get('export/users')
+  async exportUsers(@Res() res: Response) {
+    const buffer = await this.admin.exportUsers();
+    const date   = new Date().toISOString().slice(0, 10);
+    (res as any).set({
+      'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': `attachment; filename="users-${date}.xlsx"`,
+      'Content-Length': buffer.length,
+    });
+    (res as any).end(buffer);
   }
 
   /** POST /api/admin/packages/add-for-user */

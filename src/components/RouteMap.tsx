@@ -83,8 +83,8 @@ export default function RouteMap({ className }: { className?: string }) {
 
     // Scale city coords to canvas logical size
     function sc(city: City) {
-      const w = canvas.offsetWidth;
-      const h = canvas.offsetHeight;
+      const w = canvas!.offsetWidth;
+      const h = canvas!.offsetHeight;
       return { x: (city.x / 1000) * w, y: (city.y / 480) * h };
     }
 

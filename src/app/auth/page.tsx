@@ -273,7 +273,7 @@ export default function AuthPage() {
                     value={phone} onChange={e => setPhone(e.target.value)} className={inputCls} />
                 </div>
                 <p className="text-xs text-gray-400 -mt-2">
-                  Отправим 4-значный код по SMS на этот номер
+                  Отправим 4-значный код в WhatsApp на этот номер
                 </p>
                 {error && <p className="text-sm text-red-500 bg-red-50 border border-red-100 rounded-xl px-3 py-2">{error}</p>}
                 <button type="submit" disabled={loading}
@@ -370,7 +370,7 @@ export default function AuthPage() {
                 <div className="text-center mb-1">
                   <p className="text-xs text-gray-500">Шаг 3 из 3 — {stepLabels.details}</p>
                   <div className="flex gap-1 justify-center mt-2">
-                    {["phone","otp","details"].map((s, i) => (
+                    {["phone","otp","details"].map(s => (
                       <div key={s} className="h-1 w-8 rounded-full bg-blue-500" />
                     ))}
                   </div>

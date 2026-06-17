@@ -66,6 +66,15 @@ export interface AdminStats {
   byStatus: Record<string, number>;
 }
 
+export interface PublicPackage {
+  trackCode:   string;
+  itemName:    string | null;
+  status:      string;
+  createdAt:   string;
+  ownerName:   string;
+  statusLabel: { ru: string; ky: string; color: string };
+}
+
 export const api = {
   auth: {
     sendOtp: (phone: string) =>
@@ -88,6 +97,9 @@ export const api = {
 
   packages: {
     list: () => request<Package[]>('/packages'),
+
+    track: (code: string) =>
+      request<PublicPackage>(`/packages/track/${encodeURIComponent(code)}`),
 
     add: (data: { trackCode: string; itemName?: string }) =>
       request<Package>('/packages', { method: 'POST', body: JSON.stringify(data) }),
@@ -127,5 +139,24 @@ export const api = {
         method: 'POST',
         body: JSON.stringify(data),
       }),
+
+    exportPackages: () => downloadFile('/admin/export/packages', 'packages.xlsx'),
+    exportUsers:    () => downloadFile('/admin/export/users',    'users.xlsx'),
   },
 };
+
+/** Helper: download file from API */
+async function downloadFile(path: string, filename: string) {
+  const token = typeof window !== 'undefined' ? localStorage.getItem('cargo_token') : null;
+  const res   = await fetch(`${BASE}${path}`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  if (!res.ok) throw new Error('Ошибка экспорта');
+  const blob = await res.blob();
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}

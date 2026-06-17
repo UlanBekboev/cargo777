@@ -42,4 +42,23 @@ export class PackagesService {
   getStatuses() {
     return STATUS_LABELS;
   }
+
+  // Public: find package by track code (no auth needed)
+  async findByTrackCode(trackCode: string) {
+    const pkg = await this.prisma.package.findFirst({
+      where: { trackCode: trackCode.toUpperCase() },
+      include: {
+        user: { select: { fullName: true } },
+      },
+    });
+    if (!pkg) throw new NotFoundException('Посылка не найдена');
+    return {
+      trackCode: pkg.trackCode,
+      itemName:  pkg.itemName,
+      status:    pkg.status,
+      createdAt: pkg.createdAt,
+      ownerName: pkg.user.fullName,
+      statusLabel: STATUS_LABELS[pkg.status] ?? { ru: pkg.status, ky: pkg.status, color: 'gray' },
+    };
+  }
 }

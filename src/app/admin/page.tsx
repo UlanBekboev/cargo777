@@ -7,7 +7,7 @@ import { api, AdminPackage, AdminUser, AdminStats } from "@/lib/api";
 import {
   Package, Users, Search, ChevronDown,
   Loader2, LogOut, CheckCircle2, Clock, Plane,
-  RefreshCw, Shield, Plus, UserCheck, X,
+  RefreshCw, Shield, Plus, UserCheck, X, Download,
 } from "lucide-react";
 
 // ─── Status config ────────────────────────────────────────────────
@@ -337,6 +337,12 @@ function PackagesTab({ onStatsRefresh }: { onStatsRefresh: () => void }) {
     onStatsRefresh(); // ← обновить статистику после добавления
   };
 
+  const [exporting, setExporting] = useState(false);
+  const handleExport = async () => {
+    setExporting(true);
+    try { await api.admin.exportPackages(); } catch {} finally { setExporting(false); }
+  };
+
   return (
     <div>
       {/* Add for user */}
@@ -364,6 +370,15 @@ function PackagesTab({ onStatsRefresh }: { onStatsRefresh: () => void }) {
           <option value="">Все статусы</option>
           {STATUSES.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}
         </select>
+        <button onClick={handleExport} disabled={exporting}
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-green-200
+            bg-green-50 text-green-700 text-sm font-semibold hover:bg-green-100 transition-all
+            disabled:opacity-60 flex-shrink-0">
+          {exporting
+            ? <Loader2 size={14} className="animate-spin" />
+            : <Download size={14} />}
+          Excel
+        </button>
         <button
           onClick={load}
           className="px-3 py-2.5 rounded-xl border border-gray-200 text-gray-500 hover:text-blue-600
@@ -451,11 +466,29 @@ function UsersTab() {
     } catch {} finally { setPromoting(null); }
   };
 
+  const [exporting, setExporting] = useState(false);
+  const handleExport = async () => {
+    setExporting(true);
+    try { await api.admin.exportUsers(); } catch {} finally { setExporting(false); }
+  };
+
   if (loading) return (
     <div className="text-center py-16"><Loader2 size={28} className="animate-spin text-blue-400 mx-auto" /></div>
   );
 
   return (
+    <div>
+      <div className="flex justify-end mb-4">
+        <button onClick={handleExport} disabled={exporting}
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-green-200
+            bg-green-50 text-green-700 text-sm font-semibold hover:bg-green-100 transition-all
+            disabled:opacity-60">
+          {exporting
+            ? <Loader2 size={14} className="animate-spin" />
+            : <Download size={14} />}
+          Экспорт в Excel
+        </button>
+      </div>
     <div className="space-y-2">
       {users.map((u, i) => (
         <motion.div
@@ -511,6 +544,7 @@ function UsersTab() {
       <p className="text-xs text-gray-400 mt-3 text-right">
         Всего пользователей: {users.length}
       </p>
+    </div>
     </div>
   );
 }

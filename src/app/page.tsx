@@ -5,6 +5,7 @@ import Stats from "@/components/Stats";
 import Services from "@/components/Services";
 import HowItWorks from "@/components/HowItWorks";
 import Advantages from "@/components/Advantages";
+import Calculator from "@/components/Calculator";
 import OrderForm from "@/components/OrderForm";
 import Footer from "@/components/Footer";
 
@@ -28,6 +29,7 @@ export default function Home() {
         <Stats />
         <Services />
         <HowItWorks />
+        <Calculator />
         <Advantages />
         <OrderForm />
         <Footer />
